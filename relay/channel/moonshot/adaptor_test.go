@@ -91,3 +91,28 @@ func TestResponsesRequestPassesThroughToV1Responses(t *testing.T) {
 	require.NoError(t, err)
 	assert.JSONEq(t, body, string(wire))
 }
+
+func TestGetRequestURLResponses(t *testing.T) {
+	tests := []struct {
+		name     string
+		baseURL  string
+		expected string
+	}{
+		{name: "kimi coding plan", baseURL: "kimi-coding-plan", expected: "https://api.kimi.com/coding/v1/responses"},
+		{name: "plain base url", baseURL: "https://api.moonshot.invalid", expected: "https://api.moonshot.invalid/v1/responses"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			info := &relaycommon.RelayInfo{
+				RelayMode:   relayconstant.RelayModeResponses,
+				RelayFormat: types.RelayFormatOpenAIResponses,
+				ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: tt.baseURL},
+			}
+
+			url, err := (&Adaptor{}).GetRequestURL(info)
+
+			require.NoError(t, err)
+			assert.Equal(t, tt.expected, url)
+		})
+	}
+}

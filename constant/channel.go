@@ -214,24 +214,31 @@ func GetChannelTypeName(channelType int) string {
 type ChannelSpecialBase struct {
 	ClaudeBaseURL string
 	OpenAIBaseURL string
+	// OpenAIResponsesBaseURL is the base of the OpenAI Responses API. GLM serves
+	// it outside the chat base, so it cannot be derived from OpenAIBaseURL.
+	OpenAIResponsesBaseURL string
 }
 
 var ChannelSpecialBases = map[string]ChannelSpecialBase{
 	"glm-coding-plan": {
-		ClaudeBaseURL: "https://open.bigmodel.cn/api/anthropic",
-		OpenAIBaseURL: "https://open.bigmodel.cn/api/coding/paas/v4",
+		ClaudeBaseURL:          "https://open.bigmodel.cn/api/anthropic",
+		OpenAIBaseURL:          "https://open.bigmodel.cn/api/coding/paas/v4",
+		OpenAIResponsesBaseURL: "https://open.bigmodel.cn/api/v1",
 	},
 	"glm-coding-plan-international": {
-		ClaudeBaseURL: "https://api.z.ai/api/anthropic",
-		OpenAIBaseURL: "https://api.z.ai/api/coding/paas/v4",
+		ClaudeBaseURL:          "https://api.z.ai/api/anthropic",
+		OpenAIBaseURL:          "https://api.z.ai/api/coding/paas/v4",
+		OpenAIResponsesBaseURL: "https://api.z.ai/api/v1",
 	},
 	"kimi-coding-plan": {
-		ClaudeBaseURL: "https://api.kimi.com/coding",
-		OpenAIBaseURL: "https://api.kimi.com/coding/v1",
+		ClaudeBaseURL:          "https://api.kimi.com/coding",
+		OpenAIBaseURL:          "https://api.kimi.com/coding/v1",
+		OpenAIResponsesBaseURL: "https://api.kimi.com/coding/v1",
 	},
 	"doubao-coding-plan": {
-		ClaudeBaseURL: "https://ark.cn-beijing.volces.com/api/coding",
-		OpenAIBaseURL: "https://ark.cn-beijing.volces.com/api/coding/v3",
+		ClaudeBaseURL:          "https://ark.cn-beijing.volces.com/api/coding",
+		OpenAIBaseURL:          "https://ark.cn-beijing.volces.com/api/coding/v3",
+		OpenAIResponsesBaseURL: "https://ark.cn-beijing.volces.com/api/coding/v3",
 	},
 }
 
